@@ -100,14 +100,6 @@ const ReadingFictionPage = ({ data }) => {
               </div>
               <div>
                 <button
-                  aria-pressed={filter === "memoir"}
-                  className={filter === "memoir" ? "btn active" : "btn"}
-                  onClick={() => setFilter("memoir")}
-                  type="button"
-                >
-                  Memoirs
-                </button>
-                <button
                   aria-pressed={filter === "novel"}
                   className={filter === "novel" ? "btn active" : "btn"}
                   onClick={() => setFilter("novel")}
@@ -124,20 +116,28 @@ const ReadingFictionPage = ({ data }) => {
                   Novellas / short novels
                 </button>
                 <button
-                  aria-pressed={filter === "play"}
-                  className={filter === "play" ? "btn active" : "btn"}
-                  onClick={() => setFilter("play")}
-                  type="button"
-                >
-                  Plays
-                </button>
-                <button
                   aria-pressed={filter === "shorts"}
                   className={filter === "shorts" ? "btn active" : "btn"}
                   onClick={() => setFilter("shorts")}
                   type="button"
                 >
                   Short story collections
+                </button>
+                <button
+                  aria-pressed={filter === "memoir"}
+                  className={filter === "memoir" ? "btn active" : "btn"}
+                  onClick={() => setFilter("memoir")}
+                  type="button"
+                >
+                  Memoirs
+                </button>
+                <button
+                  aria-pressed={filter === "play"}
+                  className={filter === "play" ? "btn active" : "btn"}
+                  onClick={() => setFilter("play")}
+                  type="button"
+                >
+                  Plays
                 </button>
               </div>
             </div>
