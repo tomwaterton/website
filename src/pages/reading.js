@@ -32,9 +32,10 @@ const ReadingFictionPage = ({ data }) => {
             <h1 id="reading-fiction">Reading fiction</h1>
             <p>
               <em>
-                For me, reading fiction is one of life&apos;s great pleasures.
-                Here&apos;s a record of the novels, plays, and short story
-                collections that I&apos;ve enjoyed over recent years.
+                For me, reading fiction is one of life’s great pleasures. This
+                page lists the works I’ve enjoyed over recent years. I’ve
+                included memoirs here as they often blur the line between
+                fiction and non-fiction.
               </em>
             </p>
             <p>
@@ -48,9 +49,10 @@ const ReadingFictionPage = ({ data }) => {
                   Why I read
                 </a>{" "}
                 (article) and the{" "}
-                <Link to="/recommended-books">recommended non-fiction</Link>{" "}
-                page, which covers writing- and design-related books I&apos;ve
-                read.
+                <Link to="/recommended-books">
+                  recommended (non-fiction) books
+                </Link>{" "}
+                page, which covers writing- and design-related books I’ve read.
               </em>
             </p>
           </div>
@@ -65,47 +67,79 @@ const ReadingFictionPage = ({ data }) => {
 
         <section className="row">
           <div className="flex float-right" id="myBtnContainer">
-            <div className="filterButtonContainer">
-              <button
-                aria-pressed={filter === "all"}
-                className={filter === "all" ? "btn active" : "btn"}
-                onClick={() => setFilter("all")}
-                type="button"
-              >
-                All fiction read
-              </button>
-              <button
-                aria-pressed={filter === "favourite"}
-                className={filter === "favourite" ? "btn active" : "btn"}
-                onClick={() => setFilter("favourite")}
-                type="button"
-              >
-                My 25 favourites
-              </button>
-              <button
-                aria-pressed={filter === "re-read"}
-                className={filter === "re-read" ? "btn active" : "btn"}
-                onClick={() => setFilter("re-read")}
-                type="button"
-              >
-                Read more than once
-              </button>
-              <button
-                aria-pressed={filter === "shorts"}
-                className={filter === "shorts" ? "btn active" : "btn"}
-                onClick={() => setFilter("shorts")}
-                type="button"
-              >
-                Short story collections
-              </button>
-              <button
-                aria-pressed={filter === "play"}
-                className={filter === "play" ? "btn active" : "btn"}
-                onClick={() => setFilter("play")}
-                type="button"
-              >
-                Plays
-              </button>
+            <div
+              aria-label="Filter titles"
+              className="filterButtonContainer"
+              role="group"
+            >
+              <div>
+                <button
+                  aria-pressed={filter === "all"}
+                  className={filter === "all" ? "btn active" : "btn"}
+                  onClick={() => setFilter("all")}
+                  type="button"
+                >
+                  All
+                </button>
+                <button
+                  aria-pressed={filter === "favourite"}
+                  className={filter === "favourite" ? "btn active" : "btn"}
+                  onClick={() => setFilter("favourite")}
+                  type="button"
+                >
+                  Favourites
+                </button>
+                <button
+                  aria-pressed={filter === "re-read"}
+                  className={filter === "re-read" ? "btn active" : "btn"}
+                  onClick={() => setFilter("re-read")}
+                  type="button"
+                >
+                  Re-read
+                </button>
+              </div>
+              <div>
+                <button
+                  aria-pressed={filter === "memoir"}
+                  className={filter === "memoir" ? "btn active" : "btn"}
+                  onClick={() => setFilter("memoir")}
+                  type="button"
+                >
+                  Memoirs
+                </button>
+                <button
+                  aria-pressed={filter === "novel"}
+                  className={filter === "novel" ? "btn active" : "btn"}
+                  onClick={() => setFilter("novel")}
+                  type="button"
+                >
+                  Novels
+                </button>
+                <button
+                  aria-pressed={filter === "novella"}
+                  className={filter === "novella" ? "btn active" : "btn"}
+                  onClick={() => setFilter("novella")}
+                  type="button"
+                >
+                  Novellas / short novels
+                </button>
+                <button
+                  aria-pressed={filter === "play"}
+                  className={filter === "play" ? "btn active" : "btn"}
+                  onClick={() => setFilter("play")}
+                  type="button"
+                >
+                  Plays
+                </button>
+                <button
+                  aria-pressed={filter === "shorts"}
+                  className={filter === "shorts" ? "btn active" : "btn"}
+                  onClick={() => setFilter("shorts")}
+                  type="button"
+                >
+                  Short story collections
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -117,7 +151,7 @@ const ReadingFictionPage = ({ data }) => {
               {fictionToRender.length === 1 ? "title" : "titles"}
             </p>
             <p>
-              <em>Books are listed alphabetically by author.</em>
+              <em>Works are listed alphabetically by author surname.</em>
             </p>
             <ul>
               <RenderFiction fiction={fictionToRender} />
@@ -150,7 +184,7 @@ export default ReadingFictionPage;
 
 export const Head = () => (
   <Seo
-    description="A personal record of the novels, plays, and short story collections Tom Waterton has read and enjoyed over recent years."
+    description="A personal record of the novels, novellas, plays, short story collections, and memoirs Tom Waterton has read and enjoyed over recent years."
     title="Reading fiction – Tom Waterton"
   />
 );
