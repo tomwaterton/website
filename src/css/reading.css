@@ -11,7 +11,6 @@
 
 .fictionListContainer {
   padding: 10px;
-  text-align: justify;
 }
 
 .fictionListContainer > ul {
@@ -26,8 +25,7 @@
 .fiction_title {
   font-weight: 600;
   font-style: italic;
-  /* color: #d82286; */
-  color: #37816b;
+  color: #393939;
 }
 
 .fiction_misc {
@@ -41,4 +39,5 @@
 
 .fiction_date {
   color: #6f6f6f;
+  white-space: nowrap;
 }

@@ -324,12 +324,6 @@
     "categories": ["novel"]
   },
   {
-    "title": "The Wife of Bath’s Tale",
-    "author": "Geoffrey Chaucer",
-    "datePub": "1405-10",
-    "categories": ["play"]
-  },
-  {
     "title": "Stories",
     "author": "Anton Chekhov",
     "datePub": "1903",
@@ -1100,7 +1094,7 @@
   {
     "title": "Wessex Tales",
     "author": "Thomas Hardy",
-    "datePub": "1988",
+    "datePub": "1888",
     "categories": ["shorts"]
   },
   {
@@ -2340,21 +2334,21 @@
     "categories": ["novella"]
   },
   {
-    "title": "Richard II ",
+    "title": "Richard II",
     "author": "William Shakespeare",
-    "datePub": "1595",
+    "datePub": "1595–96",
     "categories": ["play"]
   },
   {
     "title": "A Midsummer Night’s Dream",
     "author": "William Shakespeare",
-    "datePub": "1595-96",
+    "datePub": "1595–96",
     "categories": ["play"]
   },
   {
     "title": "Romeo and Juliet",
     "author": "William Shakespeare",
-    "datePub": "1597",
+    "datePub": "1595–96",
     "categories": ["play"]
   },
   {
@@ -2366,31 +2360,31 @@
   {
     "title": "Hamlet",
     "author": "William Shakespeare",
-    "datePub": "1600",
+    "datePub": "1599–1601",
     "categories": ["play"]
   },
   {
     "title": "Othello",
     "author": "William Shakespeare",
-    "datePub": "1603",
+    "datePub": "1603–04",
     "categories": ["play"]
   },
   {
     "title": "Macbeth",
     "author": "William Shakespeare",
-    "datePub": "1605",
+    "datePub": "1606",
     "categories": ["play"]
   },
   {
     "title": "King Lear",
     "author": "William Shakespeare",
-    "datePub": "1606",
+    "datePub": "1605–06",
     "categories": ["play"]
   },
   {
     "title": "The Tempest",
     "author": "William Shakespeare",
-    "datePub": "1610-11",
+    "datePub": "1610–11",
     "categories": ["play"]
   },
   {

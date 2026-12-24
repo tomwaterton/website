@@ -6,6 +6,17 @@ import ContentWidth from "../components/contentWidth";
 import AnimatedCount from "../components/animatedCount";
 import bookshelves_photo from "../images/reading/bookshelves.jpeg";
 
+const countLabels = {
+  all: ["work read", "works read"],
+  favourite: ["favourite", "favourites"],
+  "re-read": ["work re-read", "works re-read"],
+  novel: ["novel read", "novels read"],
+  novella: ["novella / short novel read", "novellas / short novels read"],
+  shorts: ["short story collection read", "short story collections read"],
+  memoir: ["memoir read", "memoirs read"],
+  play: ["play read", "plays read"]
+};
+
 const ReadingFictionPage = ({ data }) => {
   const [filter, setFilter] = useState("all");
 
@@ -23,6 +34,7 @@ const ReadingFictionPage = ({ data }) => {
   };
 
   const fictionToRender = whichFictionToRender();
+  const showTypeLabel = ["all", "favourite", "re-read"].includes(filter);
 
   return (
     <Layout>
@@ -68,7 +80,7 @@ const ReadingFictionPage = ({ data }) => {
         <section className="row">
           <div className="flex float-right" id="myBtnContainer">
             <div
-              aria-label="Filter titles"
+              aria-label="Filter works"
               className="filterButtonContainer"
               role="group"
             >
@@ -121,7 +133,7 @@ const ReadingFictionPage = ({ data }) => {
                   onClick={() => setFilter("shorts")}
                   type="button"
                 >
-                  Short story collections
+                  Short stories
                 </button>
                 <button
                   aria-pressed={filter === "memoir"}
@@ -148,13 +160,19 @@ const ReadingFictionPage = ({ data }) => {
           <div className="fictionListContainer">
             <p aria-live="polite" className="itemCount">
               <AnimatedCount value={fictionToRender.length} />{" "}
-              {fictionToRender.length === 1 ? "title" : "titles"}
+              {countLabels[filter][fictionToRender.length === 1 ? 0 : 1]}
             </p>
             <p>
-              <em>Works are listed alphabetically by author surname.</em>
+              <em>
+                Works are listed alphabetically by author surname, then by
+                publication date.
+              </em>
             </p>
             <ul>
-              <RenderFiction fiction={fictionToRender} />
+              <RenderFiction
+                fiction={fictionToRender}
+                showTypeLabel={showTypeLabel}
+              />
             </ul>
           </div>
 
@@ -184,10 +202,23 @@ export default ReadingFictionPage;
 
 export const Head = () => (
   <Seo
-    description="A personal record of the novels, novellas, plays, short story collections, and memoirs Tom Waterton has read and enjoyed over recent years."
+    description="A personal record of the novels, novellas, plays, short stories, and memoirs Tom Waterton has read and enjoyed over recent years."
     title="Reading fiction – Tom Waterton"
   />
 );
+
+const typeLabels = {
+  novel: "novel",
+  novella: "novella / short novel",
+  memoir: "memoir",
+  play: "play",
+  shorts: "short stories"
+};
+
+const getTypeLabel = (categories) => {
+  const type = Object.keys(typeLabels).find((key) => categories.includes(key));
+  return typeLabels[type];
+};
 
 class RenderFiction extends React.Component {
   render() {
@@ -197,6 +228,9 @@ class RenderFiction extends React.Component {
         date={fiction.datePub}
         key={`${fiction.title}--${fiction.author}`}
         title={fiction.title}
+        typeLabel={
+          this.props.showTypeLabel ? getTypeLabel(fiction.categories) : null
+        }
       />
     ));
   }
@@ -207,8 +241,11 @@ class FictionList extends React.Component {
     return (
       <li>
         <span className="fiction_title">{this.props.title} </span>
-        <span className="fiction_date">({this.props.date}) by </span>
-        <span className="fiction_author">{this.props.author} </span>
+        by <span className="fiction_author">{this.props.author} </span>
+        <span className="fiction_date">
+          ({this.props.typeLabel ? `${this.props.typeLabel}, ` : ""}
+          {this.props.date})
+        </span>
       </li>
     );
   }
